@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="logo.png">
+<title>उत्सव 2027 | Utsav 2K27 – Where Culture Meets Creativity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+/* ====== EDIT THESE ====== */
+:root{
+  --gold:#f5b942; --saffron:#ff7a1a; --maroon:#4a0d2e; --night:#12041f; --card:rgba(255,255,255,.07);
+  --text:#fdf3e3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--night);color:var(--text);overflow-x:hidden}
+.deva{font-family:'Tiro Devanagari Hindi',serif}
+a{color:inherit;text-decoration:none}
+section{padding:90px 6vw;position:relative}
+h2.title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;text-align:center;margin-bottom:12px;
+  background:linear-gradient(90deg,var(--gold),var(--saffron));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;opacity:.75;margin-bottom:50px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 6vw;background:rgba(18,4,31,.55);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,185,66,.2)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px}
+.brand .logo{height:46px;width:auto;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,122,26,.6))}
+.hero-logo{width:min(70vw,340px);height:auto;margin-bottom:6px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,122,26,.55))}
+@keyframes float{50%{transform:translateY(-12px)}}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{font-size:.9rem;position:relative;padding:4px 0}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--gold);transition:.3s}
+nav ul a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+/* HERO */
+#home{min-height:100vh;padding-top:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#5b1546 0,var(--night) 70%);overflow:hidden}
+#fx{position:absolute;inset:0;z-index:0}
+#home>*:not(canvas){position:relative;z-index:1}
+.mandala{position:absolute;width:min(90vw,720px);aspect-ratio:1;border-radius:50%;z-index:0;opacity:.18;
+  background:repeating-conic-gradient(from 0deg,var(--gold) 0 4deg,transparent 4deg 12deg);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 31%,#000 33%,transparent 34%,transparent 55%,#000 56%,#000 58%,transparent 59%);
+  mask:radial-gradient(circle,transparent 30%,#000 31%,#000 33%,transparent 34%,transparent 55%,#000 56%,#000 58%,transparent 59%);
+  animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{letter-spacing:6px;font-size:.8rem;color:var(--gold);margin-bottom:10px;text-transform:uppercase}
+.hero-title{font-size:clamp(4rem,16vw,10rem);line-height:1;font-weight:400;
+  background:linear-gradient(180deg,#fff2c9,var(--gold) 45%,var(--saffron));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 25px rgba(245,185,66,.45))}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.5rem);margin:10px 0 6px;font-weight:300}
+.college{opacity:.7;font-size:.9rem;max-width:560px}
+.countdown{display:flex;gap:14px;margin:34px 0;flex-wrap:wrap;justify-content:center}
+.countdown div{width:84px;padding:14px 0;border-radius:16px;background:var(--card);border:1px solid rgba(245,185,66,.3);backdrop-filter:blur(6px)}
+.countdown b{display:block;font-size:1.9rem;color:var(--gold)}
+.countdown span{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.75}
+.btn{display:inline-block;padding:14px 34px;border-radius:50px;font-weight:600;border:0;cursor:pointer;
+  background:linear-gradient(90deg,var(--saffron),var(--gold));color:#2b0a1a;transition:.3s;box-shadow:0 8px 30px rgba(255,122,26,.35)}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--gold);box-shadow:none;margin-left:10px}
+
+/* ABOUT / STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.stat{text-align:center;padding:30px 10px;border-radius:20px;background:var(--card);border:1px solid rgba(255,255,255,.08)}
+.stat b{font-size:2.6rem;color:var(--gold);display:block}
+
+/* EVENTS */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.filters button{padding:8px 22px;border-radius:30px;border:1px solid var(--gold);background:transparent;color:var(--text);cursor:pointer;font-family:inherit;transition:.25s}
+.filters button.on,.filters button:hover{background:var(--gold);color:#2b0a1a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;max-width:1200px;margin:0 auto}
+.card{padding:28px 22px;border-radius:22px;background:var(--card);border:1px solid rgba(255,255,255,.08);transition:.35s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,122,26,.25),transparent 60%);opacity:0;transition:.35s}
+.card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card:hover::before{opacity:1}
+.card .ic{font-size:2.3rem;margin-bottom:10px}
+.card h3{margin-bottom:6px}
+.card p{font-size:.85rem;opacity:.75}
+.card small{display:inline-block;margin-top:12px;color:var(--gold);font-size:.75rem;letter-spacing:1px}
+
+/* TIMELINE */
+.timeline{max-width:760px;margin:0 auto;border-left:2px solid var(--gold);padding-left:28px}
+.tl{margin-bottom:34px;position:relative}
+.tl::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--saffron);box-shadow:0 0 14px var(--saffron)}
+.tl b{color:var(--gold)}
+
+/* GALLERY */
+.gallery{columns:4 220px;gap:14px;max-width:1200px;margin:0 auto}
+.gallery div{margin-bottom:14px;border-radius:16px;overflow:hidden;min-height:140px;display:grid;place-items:center;font-size:2rem;
+  transition:.4s;cursor:pointer}
+.gallery div:hover{transform:scale(1.04) rotate(-1deg)}
+/* replace each div with <img src="photos/1.jpg"> */
+
+/* TEAM */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;max-width:1000px;margin:0 auto}
+.member{text-align:center;padding:26px 14px;border-radius:22px;background:var(--card)}
+.avatar{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:conic-gradient(var(--gold),var(--saffron),var(--maroon),var(--gold));display:grid;place-items:center;font-size:2rem}
+
+/* FOOTER */
+footer{padding:50px 6vw 24px;background:#0b0214;border-top:1px solid rgba(245,185,66,.2);text-align:center}
+footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+footer p{opacity:.65;font-size:.85rem;margin:4px 0}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .burger{display:block}
+  nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(18,4,31,.96);max-height:0;overflow:hidden;transition:.4s}
+  nav ul.open{max-height:380px}
+  nav ul li{padding:14px 6vw;border-bottom:1px solid rgba(255,255,255,.06)}
+  .btn.ghost{margin:12px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#home"><img class="logo" src="logo.png" alt="Utsav logo"> UTSAV 2K27</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <ul id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="home" class="section">
+  <canvas id="fx"></canvas>
+  <div class="mandala"></div>
+  <img class="hero-logo" src="logo.png" alt="Utsav logo">
+  <p class="tag">SGGSIE&amp;T · Nanded</p>
+  <h1 class="hero-title deva">उत्सव 2027</h1>
+  <p class="hero-sub">Where Culture Meets Creativity</p>
+  <p class="college">The annual cultural &amp; technical festival — music, dance, art, drama, gaming and much more.</p>
+  <div class="countdown" id="cd"></div>
+  <div><a href="#events" class="btn">Explore Events</a><a href="#contact" class="btn ghost">Register Now</a></div>
+</header>
+
+<section id="about">
+  <h2 class="title rv">About Utsav</h2>
+  <p class="sub rv">Three days. Thousands of students. Endless memories.</p>
+  <div class="stats rv">
+    <div class="stat"><b data-n="3">0</b>Days</div>
+    <div class="stat"><b data-n="40">0</b>Events</div>
+    <div class="stat"><b data-n="5000">0</b>Participants</div>
+    <div class="stat"><b data-n="100">0</b>Colleges</div>
+  </div>
+</section>
+
+<section id="events">
+  <h2 class="title rv">Events</h2>
+  <p class="sub rv">Pick your stage</p>
+  <div class="filters rv" id="filters">
+    <button class="on" data-f="all">All</button><button data-f="cultural">Cultural</button>
+    <button data-f="tech">Technical</button><button data-f="fun">Fun &amp; Games</button>
+  </div>
+  <div class="grid" id="evGrid"></div>
+</section>
+
+<section id="schedule">
+  <h2 class="title rv">Schedule</h2>
+  <p class="sub rv">Dates to be announced – edit below</p>
+  <div class="timeline">
+    <div class="tl rv"><b>Day 1 · Inauguration</b><p>Lamp lighting, opening dance, DJ night.</p></div>
+    <div class="tl rv"><b>Day 2 · Competitions</b><p>Singing, dance battle, hackathon, e-sports finals.</p></div>
+    <div class="tl rv"><b>Day 3 · Grand Finale</b><p>Prize distribution, celebrity concert, closing ceremony.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 class="title rv">Gallery</h2>
+  <p class="sub rv">Moments from Utsav 2026</p>
+  <div class="gallery rv" id="gal"></div>
+</section>
+
+<section id="team">
+  <h2 class="title rv">Our Team</h2>
+  <p class="sub rv">The people behind the magic</p>
+  <div class="team rv">
+    <div class="member"><div class="avatar">👤</div><b>Abhay Gadekar</b><p>Faculty Coordinator</p></div>
+    <div class="member"><div class="avatar">👤</div><b>Priyanka Shinde</b><p>Cultural Head</p></div>
+    <div class="member"><div class="avatar">👤</div><b>Jugraj Singh Bungai</b><p>Utsav Head</p></div>
+    <div class="member"><div class="avatar">👤</div><b>Prajwal Sontakke</b><p>Design &amp; Web</p></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2 class="title deva">उत्सव 2027</h2>
+  <div class="links"><a href="#home">Home</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Team</a></div>
+  <p>📍 Shri Guru Gobind Singhji institute of engineering and technology, Vishnupuri ,Nanded</p>
+  <p>📧 utsav2027@sggs.ac.in</p>
+  <p>© 2027 UTSAV • Designed by Prajwal Sontakke</p>
+</footer>
+
+<script>
+/* ====== EDIT THESE ====== */
+const EVENT_DATE = new Date("2027-02-20T09:00:00"); // festival start
+const EVENTS = [
+  {n:"Singing Contest",c:"cultural",i:"🎤",d:"Solo & duet rounds on a grand stage.",p:"₹10,000"},
+  {n:"Dance Battle",c:"cultural",i:"💃",d:"Classical, folk and freestyle crews.",p:"₹15,000"},
+  {n:"Drama / Nukkad",c:"cultural",i:"🎭",d:"Street play with a social message.",p:"₹8,000"},
+  {n:"Rangoli & Art",c:"cultural",i:"🎨",d:"Colours, canvas and creativity.",p:"₹5,000"},
+  {n:"Hackathon",c:"tech",i:"💻",d:"24-hour build sprint.",p:"₹25,000"},
+  {n:"Robo Race",c:"tech",i:"🤖",d:"Fastest bot wins the track.",p:"₹12,000"},
+  {n:"E-Sports",c:"fun",i:"🎮",d:"Valorant, BGMI & FIFA brackets.",p:"₹20,000"},
+  {n:"Treasure Hunt",c:"fun",i:"🧭",d:"Clues across the whole campus.",p:"₹6,000"}
+];
+const GAL_COLORS = ["#7a1f5c","#c2410c","#b45309","#4a0d2e","#9a3412","#6b21a8"];
+
+/* countdown */
+const cd=document.getElementById('cd');
+function tick(){
+  let s=Math.max(0,(EVENT_DATE-Date.now())/1000);
+  const v=[["Days",86400],["Hours",3600],["Mins",60],["Secs",1]].map(([l,m])=>{const x=Math.floor(s/m);s%=m;return `<div><b>${String(x).padStart(2,'0')}</b><span>${l}</span></div>`});
+  cd.innerHTML=v.join('');
+}
+tick();setInterval(tick,1000);
+
+/* events + filter */
+const grid=document.getElementById('evGrid');
+function render(f='all'){
+  grid.innerHTML=EVENTS.filter(e=>f==='all'||e.c===f).map(e=>
+   `<div class="card rv in"><div class="ic">${e.i}</div><h3>${e.n}</h3><p>${e.d}</p><small>PRIZE POOL ${e.p}</small></div>`).join('');
+}
+render();
+document.getElementById('filters').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');render(e.target.dataset.f);
+};
+
+/* gallery placeholders */
+document.getElementById('gal').innerHTML=Array.from({length:12},(_,i)=>
+  `<div style="height:${130+(i*37)%110}px;background:linear-gradient(135deg,${GAL_COLORS[i%6]},#12041f)">📸</div>`).join('');
+
+/* mobile menu */
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.onclick=()=>menu.classList.remove('open');
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(el=>{
+    const t=+el.dataset.n;let c=0;const st=Math.max(1,t/60);
+    const id=setInterval(()=>{c+=st;if(c>=t){c=t;clearInterval(id)}el.textContent=Math.floor(c)+(t>=100?'+':'')},25);
+  });
+  io.unobserve(e.target);
+}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* floating diya / spark particles */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener('resize',size);
+for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.5,v:Math.random()*.6+.2,a:Math.random()});
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{
+    p.y-=p.v;p.a+=.02;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}
+    cx.beginPath();cx.arc(p.x+Math.sin(p.a)*10,p.y,p.r,0,7);
+    cx.fillStyle=`rgba(245,185,66,${.4+.4*Math.sin(p.a)})`;cx.shadowBlur=10;cx.shadowColor='#f5b942';cx.fill();
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
